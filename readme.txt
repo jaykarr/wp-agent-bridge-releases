@@ -4,7 +4,7 @@ Tags: ai, automation, wordpress
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 0.193.36
+Stable tag: 0.193.45
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -500,6 +500,44 @@ Bridge 0.25.0 extends the existing read-only builder profile with a bounded serv
 Bridge 0.16.0 adds closed, reversible metadata updates for image attachments: title, alt, caption, and description are version-guarded, exact-readback verified, and backed by target-bound media snapshots with a dedicated restore route. Bridge 0.15.0 adds a workflow-draft-only, closed featured-media update for one readable image attachment or explicit clear. It version-guards before snapshot, verifies the requested thumbnail ID and unchanged workflow document/builder state, restores locally on mismatch, and records featured media in new snapshots without breaking old snapshot restore. Bridge 0.14.0 adds a workflow-draft-only, closed slug/excerpt metadata update with collision preflight, exact read-back, local recovery, and slug-aware snapshots. Bridge 0.13.0 adds the guarded, non-reversible workflow-draft publish transition: it snapshots and verifies title, excerpt, content, builder, workflow marker, and Divi state, restoring locally on verification failure while never claiming external publication effects can be undone. Bridge 0.12.0 verifies rollback-snapshot provenance before mutation, binds snapshot payloads to immutable target provenance, restores the pre-restore state after reload/read-back failure, and prevents generic Trash or terminal snapshot restore from bypassing the SafeEdit lifecycle. Bridge 0.11.0 added bounded SafeEdit lifecycle inspection plus seven-day, provenance-guarded review expiry and Trash cleanup. It registers a fixed Ability definition for every bridge operation; seven bounded read adapters are available through WordPress Abilities REST. Sixteen material definitions are discovery-only, expose an empty closed input schema, and return a fixed 403 so they cannot bypass runner policy, approval, idempotency, audit, or recovery. Bridge 0.10.0 added catalog-wide Ability parity. Bridge 0.9.0 added one-shot reference composition for an explicitly selected compiler-canonical Text/Button page. Both the source version and structure fingerprint must match, the target must still be a blank workflow-created Divi draft, and the source must remain unchanged through verification. Unsupported modules, styling, presets, arbitrary attributes, custom/core/freeform blocks, and noncanonical trees fail closed before the target write. Bridge 0.8.0 added the bounded, permission-filtered Divi reference inventory with safe labels and content-free structural fingerprints. Bridge 0.7.0 added the first read-only Divi builder profile, and 0.6.0 added the stable Divi version descriptor and compiler gate; the compiler remains pinned to the verified 5.9 line.
 
 == Changelog ==
+
+= 0.193.45 =
+* Stage multiple non-overlapping edits to one native page in a single candidate. The whole batch shares the page and dependency guards, one pre-edit snapshot and an exact restore.
+* Read before-and-after markup for one changed block without exporting the full candidate. Divi previews accept its exact rendering wrapper around an otherwise verified draft.
+* Reuse dependency checks within an edit when the module and resource scope matches, index block ranges once in retained-content and Library edits, and keep compact Divi source reads from materializing migration output.
+
+= 0.193.44 =
+* Reduce PHP memory use when editing large Divi pages. WP Agent indexes native block ranges once per scan and stages a selected block without building or storing a full page outline. Existing approval, version, dependency, snapshot and exact-byte checks still apply.
+
+= 0.193.43 =
+* Use exact Divi Theme Builder assignments when checking shared layout changes. Published assignments require site-wide live approval.
+* Restore unassigned shared-layout drafts without treating private rollback snapshots as consumers.
+
+= 0.193.42 =
+* Restore the exact previously saved Divi module when a candidate replaced an older module type. Embedded code still requires explicit permission.
+
+= 0.193.41 =
+* Accept Divi preset UUIDs in snapshots, preset discovery and guarded preset bindings. Refresh version guards for affected candidates after updating.
+* Keep Divi candidate restores valid when a native block references its own page.
+
+= 0.193.40 =
+* Report whether a published-page route is available and identify readable collision owners.
+* Preserve durable page metadata during route and candidate updates while allowing Divi to clear generated caches.
+* Keep private candidate preview links usable over MCP by omitting large native documents from task replies. The native task comparison keeps both documents.
+
+= 0.193.39 =
+* Stage Divi block attribute edits without manually escaping native block JSON. Malformed attributes return a validation error.
+* Compose Divi rich text with emphasis, links, quotes and tables. Native FAQ accordions preserve bracketed text in answers.
+
+= 0.193.38 =
+* Preview and approve a published page slug change in place while preserving its ID, content and metadata.
+* Use active Redirection 5.10.1 for new retired-path rules and disclose existing rule ownership in previews.
+* Default the MCP identity and page builder profile to compact results. Read guidance sections and active plugins separately.
+
+= 0.193.37 =
+* Set the slug, parent and native template of drafts and verify the chosen URL when publishing. Preview, apply and remove managed redirects for retired paths with explicit live-change approval.
+* Read paged native document outlines and selected markup ranges. Preserve Divi global references and disclose non-Divi blocks and their edit requirements.
+* Clarify builder scopes, tool schemas and launch guards. Read title and tagline without selecting a homepage, and find runtime inventory from identity.
 
 = 0.193.36 =
 * Receive updates from the preconfigured public GitHub release channel using the bundled Plugin Update Checker, with normal WordPress update and auto-update controls.
