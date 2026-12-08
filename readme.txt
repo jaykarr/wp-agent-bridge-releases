@@ -4,7 +4,7 @@ Tags: ai, automation, wordpress
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 0.193.45
+Stable tag: 0.193.58
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -500,6 +500,63 @@ Bridge 0.25.0 extends the existing read-only builder profile with a bounded serv
 Bridge 0.16.0 adds closed, reversible metadata updates for image attachments: title, alt, caption, and description are version-guarded, exact-readback verified, and backed by target-bound media snapshots with a dedicated restore route. Bridge 0.15.0 adds a workflow-draft-only, closed featured-media update for one readable image attachment or explicit clear. It version-guards before snapshot, verifies the requested thumbnail ID and unchanged workflow document/builder state, restores locally on mismatch, and records featured media in new snapshots without breaking old snapshot restore. Bridge 0.14.0 adds a workflow-draft-only, closed slug/excerpt metadata update with collision preflight, exact read-back, local recovery, and slug-aware snapshots. Bridge 0.13.0 adds the guarded, non-reversible workflow-draft publish transition: it snapshots and verifies title, excerpt, content, builder, workflow marker, and Divi state, restoring locally on verification failure while never claiming external publication effects can be undone. Bridge 0.12.0 verifies rollback-snapshot provenance before mutation, binds snapshot payloads to immutable target provenance, restores the pre-restore state after reload/read-back failure, and prevents generic Trash or terminal snapshot restore from bypassing the SafeEdit lifecycle. Bridge 0.11.0 added bounded SafeEdit lifecycle inspection plus seven-day, provenance-guarded review expiry and Trash cleanup. It registers a fixed Ability definition for every bridge operation; seven bounded read adapters are available through WordPress Abilities REST. Sixteen material definitions are discovery-only, expose an empty closed input schema, and return a fixed 403 so they cannot bypass runner policy, approval, idempotency, audit, or recovery. Bridge 0.10.0 added catalog-wide Ability parity. Bridge 0.9.0 added one-shot reference composition for an explicitly selected compiler-canonical Text/Button page. Both the source version and structure fingerprint must match, the target must still be a blank workflow-created Divi draft, and the source must remain unchanged through verification. Unsupported modules, styling, presets, arbitrary attributes, custom/core/freeform blocks, and noncanonical trees fail closed before the target write. Bridge 0.8.0 added the bounded, permission-filtered Divi reference inventory with safe labels and content-free structural fingerprints. Bridge 0.7.0 added the first read-only Divi builder profile, and 0.6.0 added the stable Divi version descriptor and compiler gate; the compiler remains pinned to the verified 5.9 line.
 
 == Changelog ==
+
+= 0.193.58 =
+* Extend draft workflow approvals to scoped synced patterns and existing media attachment with rollback.
+* Add one scoped Page Maintenance approval and one reviewed Page Cutover approval with recovery.
+* Add a Permissions tab with compact summaries, expandable details, and status filters.
+* Verify targeted legacy Divi removals without revalidating untouched module versions and allow private previews under a candidate’s scoped grant.
+
+= 0.193.57 =
+* Add one reusable draft-authoring approval with scoped drafts and approved site shortcodes. Keep raw embedded code and published changes separately reviewed.
+
+= 0.193.56 =
+* Allow an approved 404-only redirect when an unpublished draft still has the source slug. Published routes continue to take precedence.
+
+= 0.193.55 =
+* Add guarded native page Trash with a private snapshot and restore of the original status, slug, page content and comment statuses.
+
+= 0.193.54 =
+* Page each side of a candidate comparison independently, read one block from the original candidate snapshot, and restore a selected applied edit without replacing the rest of the page.
+
+= 0.193.53 =
+* Report protected code workspace owners to the requesting agent before creating a permission request. Existing blocked requests show the correction and can be declined.
+
+= 0.193.52 =
+* Add read-only HTML-to-native conversion with a loss report, guarded in-place page replacement and retirement, page-owned schema entities, and guarded text corrections. Native markup supports base64 transport, and malformed MCP JSON reports the input offset.
+
+= 0.193.51 =
+
+* Read, update, and restore existing image alt text through WP Agent with attachment-scoped approval.
+
+= 0.193.50 =
+
+* Report missing Divi references by post ID and block path. Preserve existing dangling references during unrelated edits and allow guarded removal or repair.
+* Return the new Gutenberg reference target and current page dependency fingerprint when extracting a synced pattern.
+
+= 0.193.49 =
+
+* Add scoped setup access levels and a private WordPress admin inbox for saved tasks, approval requests and connection activity.
+
+= 0.193.48 =
+
+* Create raw native patterns, extract a page section with one rollback snapshot, and insert native blocks beside a selected Gutenberg path.
+* Approve exact embedded block bytes, scoped shortcode names, and a separate active-content permission.
+* Read real native pattern consumers and their statuses before editing a shared pattern.
+
+= 0.193.47 =
+
+* Extend configurable private preview credentials and let draft staging grants cover isolated draft preview artifacts.
+* Honor explicitly hidden titles on standard Divi pages with the builder turned off.
+* Find native block targets by module and text, report multiple validation issues, and attach unparented media to a draft.
+
+= 0.193.46 =
+
+* Stage raw Gutenberg blocks through the native document candidate, including Custom HTML under the embedded-code grant.
+* Stage Divi page layout, title and draft builder mode with a page candidate, and inspect resolved template regions.
+* Render a staged draft over HTTPS with a short-lived preview-only header, and check native block structure on the server.
+* Upload image bytes or a checksum-bound HTTPS source and attach uploads authorized for a specific page.
+* Provide whole-document replacement guidance and a typed Divi heading alignment edit.
 
 = 0.193.45 =
 * Stage multiple non-overlapping edits to one native page in a single candidate. The whole batch shares the page and dependency guards, one pre-edit snapshot and an exact restore.
