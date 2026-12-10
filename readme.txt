@@ -4,7 +4,7 @@ Tags: ai, automation, wordpress
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 0.193.58
+Stable tag: 0.193.60
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -105,28 +105,28 @@ the child theme and rerun the guarded compilation to replace the raw gap.
 If metadata was already stripped, use the exported presentation sources or a
 reviewed native block edit; the builder cannot infer removed source values.
 
-== Keep connections separate during database migrations ==
+== Keep your Local connection during a WP Migrate Pro pull ==
 
-WordPress stores Application Password grants in the `users`/`usermeta` data,
-not in WP Agent Bridge settings. A full WP Migrate push or pull replaces those
-tables on the destination. The copied password may then authenticate against
-ordinary WordPress REST endpoints on both sites; OAuth also checks its issuer and resource audience. Site keys are stored in
-the options table and hashed with their site address, so include them in the
-connection-preservation plan; copying options is not a credential migration.
+For a single-site pull into an existing install with matching user IDs, use
+Select Tables and exclude both users and usermeta. Keep WP Agent Bridge active
+on the destination and exclude its plugin files from the transfer. If WP Migrate
+Compatibility Mode is on, allow WP Agent Bridge to load during migrations.
+Save this as the destination's normal refresh profile. Keep content and settings
+tables, media, and other theme and plugin files in the profile as needed.
 
-For environments with the same established user IDs, save separate WP Migrate
-push and pull profiles using Select Tables. Exclude both the source `users` and
-`usermeta` tables in each direction. This preserves each destination's users,
-permissions, Application Passwords, and OAuth grant metadata. WP Migrate
-preserves its saved profiles when replacing the options table. Review the table
-selection whenever plugins add tables. If users or roles must migrate, use a
-separate reviewed migration and reconnect or rotate credentials afterward;
-excluding the user tables means user and role changes will not sync.
+During a database pull that includes options, Bridge keeps the destination URL,
+active plugin list, site keys, OAuth signing key and local access settings.
+Activate any newly transferred plugins separately. The source's WP Agent keys
+and approvals are removed from the staged options before the table swap.
+After the refresh, verify your existing connection by requesting get-identity.
+Start a fresh review for pending work, live changes, or
+file work. Selected resource access carries over when the imported post ID, GUID
+and type agree. Keep WP Agent idle until the refresh finishes.
 
-After an earlier full-table sync, inspect Application Passwords in each
-environment and revoke copied grants that belong to another site. Do not reuse
-an Authorization header between environments. Keep a separate Bridge connection
-per site and verify `get-identity` after each migration.
+For older Application Password installs the user table exclusions protect native
+password grants. They do not by themselves preserve the current Bridge's site
+keys, which are stored in options. If a previous pull already replaced the
+destination key record, start by checking for a trusted pre-pull backup.
 
 The connected SEO bridge also provides guarded `review-seo-fields`,
 `apply-seo-fields` and `restore-seo-fields` for the active qualified TSF, Yoast SEO,
@@ -500,6 +500,9 @@ Bridge 0.25.0 extends the existing read-only builder profile with a bounded serv
 Bridge 0.16.0 adds closed, reversible metadata updates for image attachments: title, alt, caption, and description are version-guarded, exact-readback verified, and backed by target-bound media snapshots with a dedicated restore route. Bridge 0.15.0 adds a workflow-draft-only, closed featured-media update for one readable image attachment or explicit clear. It version-guards before snapshot, verifies the requested thumbnail ID and unchanged workflow document/builder state, restores locally on mismatch, and records featured media in new snapshots without breaking old snapshot restore. Bridge 0.14.0 adds a workflow-draft-only, closed slug/excerpt metadata update with collision preflight, exact read-back, local recovery, and slug-aware snapshots. Bridge 0.13.0 adds the guarded, non-reversible workflow-draft publish transition: it snapshots and verifies title, excerpt, content, builder, workflow marker, and Divi state, restoring locally on verification failure while never claiming external publication effects can be undone. Bridge 0.12.0 verifies rollback-snapshot provenance before mutation, binds snapshot payloads to immutable target provenance, restores the pre-restore state after reload/read-back failure, and prevents generic Trash or terminal snapshot restore from bypassing the SafeEdit lifecycle. Bridge 0.11.0 added bounded SafeEdit lifecycle inspection plus seven-day, provenance-guarded review expiry and Trash cleanup. It registers a fixed Ability definition for every bridge operation; seven bounded read adapters are available through WordPress Abilities REST. Sixteen material definitions are discovery-only, expose an empty closed input schema, and return a fixed 403 so they cannot bypass runner policy, approval, idempotency, audit, or recovery. Bridge 0.10.0 added catalog-wide Ability parity. Bridge 0.9.0 added one-shot reference composition for an explicitly selected compiler-canonical Text/Button page. Both the source version and structure fingerprint must match, the target must still be a blank workflow-created Divi draft, and the source must remain unchanged through verification. Unsupported modules, styling, presets, arbitrary attributes, custom/core/freeform blocks, and noncanonical trees fail closed before the target write. Bridge 0.8.0 added the bounded, permission-filtered Divi reference inventory with safe labels and content-free structural fingerprints. Bridge 0.7.0 added the first read-only Divi builder profile, and 0.6.0 added the stable Divi version descriptor and compiler gate; the compiler remains pinned to the verified 5.9 line.
 
 == Changelog ==
+
+= 0.193.60 =
+* Keep the destination WP Agent connection and recheck its resource access when WP Migrate Pro pulls a refreshed database.
 
 = 0.193.58 =
 * Extend draft workflow approvals to scoped synced patterns and existing media attachment with rollback.
