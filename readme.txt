@@ -4,11 +4,89 @@ Tags: ai, automation, wordpress
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 0.193.60
+Stable tag: 0.193.80
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Native WordPress site management for AI agents through secure MCP connections.
+
+== 0.193.80 ==
+* Write the native Divi module preset attributes used for visitor styles.
+* Preserve the Divi default font when changing shared theme settings.
+Protected releases now cover eligible builder resources, Divi global design and presets, installed theme fonts and retirement of mapped event copies.
+
+== 0.193.80-rc.1 ==
+* Save a comparison request on Dev, inspect change coverage and preview linked draft dependencies. Restrict a shared site key to Release Only.
+* Review and restore existing image metadata and public ACF term fields. Keep conflicting local text and promote supported reversals.
+
+== 0.193.79 ==
+* Review and approve targeted releases directly from Development or through Stage. Resolve conflicts and recover mixed releases with mapped dependencies, including ACF Pro groups and repeater rows.
+
+== 0.193.79-rc.8 ==
+* Verify the stored release and review context before execution. Enforce one-hour approval windows for publication and recovery.
+
+== 0.193.79-rc.7 ==
+* Promote registered group fields and keyed repeater cells. Review conflicting fields and preserve independent production values during release and recovery.
+
+== 0.193.79-rc.6 ==
+* Promote ordered ACF post selections and restore their original references.
+
+
+== 0.193.79-rc.5 ==
+* Review existing destination records by ID, discard unpublished reviews, retire unused private uploads and recover published event copies with administrator approval.
+
+== 0.193.79-rc.4 ==
+
+Recover eligible approved releases from WordPress after connection revocation.
+Check synced patterns, template layouts, Global Styles, SEO and sealed ACF
+post updates before undo. Resolve missing parent pages for related records.
+Keep the original identity mapping for undo after unpairing.
+
+== 0.193.79-rc.3 ==
+
+Publish selected parent and child drafts together, including shared categories
+with missing ancestors. Recover eligible mixed page, article and navigation
+releases in WordPress after a separate undo approval, even after key revocation.
+
+== 0.193.79-rc.2 ==
+
+Assign existing categories and tags to Development article drafts.
+Publish articles that share new categories or tags together. Undo keeps terms
+that production has changed or used elsewhere.
+
+== 0.193.79-rc.1 ==
+
+Stage media privately, review Dev activity, publish selected titles and excerpts,
+create missing article terms and revise paired single events. Reviewers can omit
+independent changes, retry cache purges and recover eligible releases locally.
+
+== 0.193.78-rc.11 ==
+
+Select published single events on Dev to create independent listings. Compare
+local venue and category matches, resolve conflicts and review new dependencies.
+Recovery protects bookings, later edits and shared records.
+
+== 0.193.78-rc.10 ==
+
+Choose includeRelated and explicitly select relatedGroups to package related
+editorial records, resolve cycles and retain paired destination identities.
+Existing local records are reused. Review proposed creations before approval.
+
+== 0.193.77-rc.10 ==
+
+Release packages discover supported ACF image and PDF dependencies. Export with
+includeImages and supply images at comparison and staging. Review local
+matches and staged files before approval. Undo retains library files.
+
+== 0.193.77-rc.9 ==
+
+Find Events Manager events by title, category or date. Approve copies by source
+or category. Standing category access covers future events until revoked.
+Check registration fields and existing single-value ACF references by their
+registered names. Use local IDs and retain the receipt for undo.
+Purge one LiteSpeed URL or post with Edit pages. A confirmed full purge requires
+Manage site settings & integrations. Dispatch alone cannot verify eviction.
+Release Only keeps independent provider and purge actions blocked.
 
 == Native write workflow ==
 
@@ -105,33 +183,47 @@ the child theme and rerun the guarded compilation to replace the raw gap.
 If metadata was already stripped, use the exported presentation sources or a
 reviewed native block edit; the builder cannot infer removed source values.
 
-== Keep your Local connection during a WP Migrate Pro pull ==
+== Keep connections separate during database migrations ==
 
-For a single-site pull into an existing install with matching user IDs, use
-Select Tables and exclude both users and usermeta. Keep WP Agent Bridge active
-on the destination and exclude its plugin files from the transfer. If WP Migrate
-Compatibility Mode is on, allow WP Agent Bridge to load during migrations.
-Save this as the destination's normal refresh profile. Keep content and settings
-tables, media, and other theme and plugin files in the profile as needed.
+WordPress stores Application Password grants in the `users`/`usermeta` data,
+not in WP Agent Bridge settings. A full WP Migrate push or pull replaces those
+tables on the destination. The copied password may then authenticate against
+ordinary WordPress REST endpoints on both sites; OAuth also checks its issuer and resource audience. Site keys are stored in
+the options table and hashed with their site address, so include them in the
+connection-preservation plan. On single-site installs, keep Bridge 0.193.67 or
+later active on the receiving site before a WP Migrate Pro push or pull. It
+preserves the receiving site's key and standing permissions when WP Migrate
+replaces the options table. Resource-specific access is rechecked against the
+incoming content.
 
-During a database pull that includes options, Bridge keeps the destination URL,
-active plugin list, site keys, OAuth signing key and local access settings.
-Activate any newly transferred plugins separately. The source's WP Agent keys
-and approvals are removed from the staged options before the table swap.
-After the refresh, verify your existing connection by requesting get-identity.
-Start a fresh review for pending work, live changes, or
-file work. Selected resource access carries over when the imported post ID, GUID
-and type agree. Keep WP Agent idle until the refresh finishes.
+If the receiving site uses WP Migrate Compatibility Mode, include WP Agent
+Bridge in WP Migrate's list of plugins to load during migrations. This keeps the
+connection-preservation hook available when the browser finalizes the migration.
 
-For older Application Password installs the user table exclusions protect native
-password grants. They do not by themselves preserve the current Bridge's site
-keys, which are stored in options. If a previous pull already replaced the
-destination key record, start by checking for a trusted pre-pull backup.
+For environments with the same established user IDs, save separate WP Migrate
+push and pull profiles using Select Tables. Exclude both the source `users` and
+`usermeta` tables in each direction. This preserves each destination's users,
+permissions, Application Passwords, and OAuth grant metadata. WP Migrate
+preserves its saved profiles when replacing the options table. Review the table
+selection whenever plugins add tables. If users or roles must migrate, use a
+separate reviewed migration and reconnect or rotate credentials afterward;
+excluding the user tables means user and role changes will not sync.
+
+After an earlier full-table sync, inspect Application Passwords in each
+environment and revoke copied grants that belong to another site. Do not reuse
+an Authorization header between environments. Keep a separate Bridge connection
+per site and verify `get-identity` after each migration.
 
 The connected SEO bridge also provides guarded `review-seo-fields`,
 `apply-seo-fields` and `restore-seo-fields` for the active qualified TSF, Yoast SEO,
 Rank Math or AIOSEO provider. Review the installed schema and the anonymous
 output after every write. Provider-specific unsupported fields are refused.
+
+Use `read-editorial-fields` to discover the native WordPress title and excerpt
+on an editable public type. Send `fields.excerpt` to the same review, apply and
+restore workflow to change `post_excerpt`, including on sites without an SEO
+plugin. After content changes, `read-public-page-evidence` with `fresh: true`
+requires a fresh signed-out WordPress render for the selected public post.
 
 == Administrator staging delivery tests ==
 
@@ -501,8 +593,75 @@ Bridge 0.16.0 adds closed, reversible metadata updates for image attachments: ti
 
 == Changelog ==
 
+= 0.193.75 =
+* Describe classic WordPress menus and Site Editor navigation by their actual resource types in access requests and discovery. Manage shared design covers recovery of new classic menus created by the same connection.
+* Return published posts and eligible custom post types to draft and restore by post ID. Request one scoped approval for inspection, retirement and recovery, or use Publish & manage URLs. Verify the signed-out public post-type archive through the public evidence workflow.
+
+= 0.193.74 =
+* Remove ACF repeater rows and insert or reorder them in one guarded update with a restore receipt. Read the repeater for supported operations, limits and optional paged row previews.
+
+= 0.193.73 =
+* Inspect a theme ZIP already uploaded to the Media Library and install or update from its attachment ID using the same exact SHA-256 approval.
+
+= 0.193.72 =
+* Edit registered ACF date, time and date-time fields on posts and supported repeater rows using the existing snapshots and restore.
+* Discover native title and excerpt writes separately from SEO metadata.
+* Require fresh signed-out WordPress render proof for active theme updates and offer the same check for public content. Mark probe responses as non-cacheable in LiteSpeed and reject cached or unproven responses.
+
+= 0.193.71 =
+* Update the active theme ZIP under its existing stylesheet slug, with exact approval, a verified file backup, an anonymous render check and guarded restore.
+
+= 0.193.70 =
+* Install a new inactive theme from a ZIP with administrator approval for the exact slug and SHA-256.
+* Append ACF repeater rows and update supported relationship fields through the per-post workflow with exact restore.
+* Edit registered inline ACF block text with builder candidates and the existing preview and restore workflow.
+
+= 0.193.69 =
+* Review, apply and restore SEO fields on supported public custom post types. Include the native title and excerpt in the same reviewed patch when the post type exposes those fields.
+
+= 0.193.68 =
+* Read, update and restore registered per-post ACF text, textarea and WYSIWYG values, including leaf fields in existing repeater rows on public post types.
+
+= 0.193.67 =
+* Preserve the receiving site's WP Agent connection and standing permissions during supported WP Migrate Pro pushes and pulls.
+
+= 0.193.66 =
+* Extend guarded Gutenberg document editing and private previews to eligible editorial custom post types.
+* Add Events Manager event reads, exact-date draft scheduling, and guarded draft Trash under an explicit grant. Bookings remain disabled on these drafts.
+* Include supported ACF Options Pages in the site settings permission.
+
+= 0.193.65 =
+* Set up five standing site-wide permissions for each connection from the Permissions screen. Standard page, publishing, design, media and settings work can reuse this access.
+* Covered cutovers keep their versioned plans and rollback. Executable content and new form delivery destinations still require separate approval.
+* Read, update and restore image captions alongside image alt text.
+
+= 0.193.64 =
+* Request one site-wide editorial workspace for eligible pages, including future pages, title-only reviews, and synced patterns used exclusively by eligible pages. Published page editing remains an explicit choice.
+* Keep route, publication and executable content outside standing editorial access.
+
+= 0.193.63 =
+* Reuse editorial and shared-component workspace approvals for scoped edits, preview and recovery. Divi shared layouts can use a standing approval tied to their template assignment. Request optional draft-scoped image uploads with draft authoring.
+* Show active workspaces above request history and reuse matching requests before creating another.
+* Allow plain paragraph edits alongside unchanged embedded markup. The first refusal for undisclosed executable content names the required script permission.
+* Review independent publication, route moves, retirements and replacements together in one recoverable cutover batch.
+
+= 0.193.62 =
+* Check form destinations only when a native edit adds or changes a form. Forms without an action use the current page by default.
+* Let site administrators allow exact form endpoints in WP Agent Permissions. Show the check, form and address when a destination is refused.
+
+= 0.193.61 =
+* Approve and apply up to 16 in-place page replacements as one recoverable transaction. Review exact embedded content, synced patterns and page presentation before approval.
+* Preserve the current front page assignment and distinguish registered shortcodes from script text. Report changed blocks and page versions before writing.
+
 = 0.193.60 =
-* Keep the destination WP Agent connection and recheck its resource access when WP Migrate Pro pulls a refreshed database.
+* Preserve destination WP Agent connections and permissions during supported WP Migrate pulls.
+
+= 0.193.59 =
+* Insert Divi 5 modules and rows in a guarded candidate with preview, one snapshot, and restore.
+* Page decoded Divi attributes, report malformed attribute JSON locations, and search saved Divi copy across authorized pages.
+* Report normalized legacy Divi versions and clear optional dangling post references without removing their blocks.
+* Preserve independent Divi and SEO rollback guards and honor hidden titles on the default classic Divi page template.
+* Approve and restore changes to a selected shared Divi header or footer under its verified template assignment.
 
 = 0.193.58 =
 * Extend draft workflow approvals to scoped synced patterns and existing media attachment with rollback.
