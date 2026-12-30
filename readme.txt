@@ -4,11 +4,145 @@ Tags: ai, automation, wordpress
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 0.193.80
+Stable tag: 0.193.83
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Native WordPress site management for AI agents through secure MCP connections.
+
+== 0.193.83 ==
+
+* Start a new site in chat, resume its pages across sessions and review launch progress in My work.
+
+== 0.193.81-rc.66 ==
+
+* See last agent contact and open tasks across WP Agent. Start in chat or use a guided task and read the entire request before sending.
+
+== 0.193.81-rc.65 ==
+
+* Start with a request, see which connection can do the work and continue straight to a draft or review.
+
+== 0.193.81-rc.64 ==
+
+Choose work once for a connected development site. Routine work uses that decision across tasks. Optional full control requires two owner confirmations and is off by default.
+
+== 0.193.81-rc.63 ==
+
+Report and content preparation approvals now include reopening reports attached to the approved task. Connections can verify their own linked reports while they retain the permissions to save them.
+
+== 0.193.81-rc.62 ==
+
+Approve one saved report or content preparation workflow. Review the selected pages and site information together. Applying changes still requires a separate decision.
+
+== 0.193.81-rc.61 ==
+
+Report tasks now check access to builder context, site knowledge, the knowledge guide and report validation before showing that work can begin. Site-wide reads stay separate from permissions to edit a page. Local administrators can archive unverified knowledge and rebuild it from their current site.
+
+== 0.193.81-rc.60 ==
+
+WP Agent checks for missing connection files before starting. Reinstall the full plugin ZIP if WordPress reports an incomplete installation.
+
+== 0.193.81-rc.59 ==
+
+Compare saved reports by page and date, resume saved tasks after repair, and review the scope of a private comparison before saving.
+
+== 0.193.81-rc.58 ==
+
+Check the last known receiving site status in the connected tool. Browse advanced capabilities and review code workspace access from the original request.
+
+== 0.193.81-rc.57 ==
+
+My work brings tasks, access decisions, releases and recovery together. Clearing a theme recovery notice now requires the exact incident reviewed.
+
+== 0.193.81-rc.56 ==
+Guided connection, verification and repair. Choose site purpose before reviewing access.
+
+== 0.193.81-rc.55 ==
+Find work under Home, My work and Settings. Follow the guided page preview and private comparison steps.
+
+== 0.193.81-rc.54 ==
+Compare selected column names consistently across database collations and identify active plugin conflicts in staging comparison.
+
+== 0.193.81-rc.53 ==
+* Check selected content dependencies, visible database relationships and exclusions before staging. Recheck required registrations after deployment.
+
+== 0.193.81-rc.46 ==
+* Compare release dependencies, selected table columns and environment differences before pairing. Recheck before export.
+
+== 0.193.81-rc.45 ==
+* Recover an approved private rehearsal on compatible shared hosts without starting PHP subprocesses.
+
+== 0.193.81-rc.44 ==
+* Confirm a private staging copy and manage release scope in WordPress. Check for a matching CLI in relocated PHP-FPM installations.
+
+== 0.193.81-rc.43 ==
+Recheck restore evidence across sessions, keep applied changes or discard a review, locate interrupted exports and compare the enrolled transfer scope before preparing a release.
+
+== 0.193.81-rc.38 ==
+Resume a staged release from the connected client, review dependency changes, choose a supported route and check the saved outcome after each switch.
+
+== 0.193.81-rc.32 ==
+Check staging prerequisites from a saved task, resolve dependencies in WordPress and resume comparison. Keep export bookkeeping separate from changes to the sending site.
+
+== 0.193.81-rc.31 ==
+Follow a release from the saved staging request through approval, verification and undo. Resume interrupted transfers using the current release record.
+
+== 0.193.81-rc.30 ==
+Find connected sites, review a proposed pairing and compare the destination before moving work.
+
+== 0.193.81-rc.29 ==
+Save a plain-language task before connecting. Check a saved connection, repair sign-in and choose how this site participates.
+
+== 0.193.81-rc.28 ==
+Full site development connects authoring, tasks, approvals, code workspaces and release planning. Receiver profiles remain separate.
+
+== 0.193.81-rc.21 ==
+Full site development now exposes native building references and theme and plugin workspaces with administrator approval.
+
+== 0.193.81-rc.20 ==
+Discover site resources, choose an available deployment route, protect business records and resume interrupted transfers. Rehearse native block-theme changes on matched private installations. Existing builder, code and vendor workflows retain their permissions.
+
+== 0.193.81-rc.13 ==
+Private redesign rehearsals on MariaDB 11.4 use a transactional exchange with a durable release marker. MySQL retains the table rename path.
+
+== 0.193.81-rc.12 ==
+Check private rehearsal setup in Environment. Compare pairing and required plugins across two connections before preparing a release. See host requirements even when the recovery probe cannot start. Smaller installation ZIP.
+
+== 0.193.81-rc.11 ==
+* Check private host compatibility, relay complete redesigns between paired clients and try automatic restoration before a lasting switch.
+
+== 0.193.81-rc.10 ==
+* Rehearse a signed redesign over paired connections on isolated copies. Review the switch once and recover automatically if WordPress fails to start.
+
+== 0.193.81-rc.9 ==
+* Prepare supported published pages together, match destination routes and review one release with clear undo effects.
+* Gather redesign files and dependencies for comparison through the connected tool.
+
+== 0.193.81-rc.8 ==
+* Plan managed files, plugin prerequisites and content together. Inspect release history by connection and page scope.
+* Review conflicts against saved comparisons and validate decisions before applying a published page replacement.
+
+== 0.193.81-rc.6 ==
+* Review post identity conflicts, preserve destination records during additive delivery and resume accepted comparisons.
+
+== 0.193.81-rc.5 ==
+* Reject changed recovery permissions and mismatched installation addresses. Recover the last complete journal entry after interrupted writes.
+
+== 0.193.81-rc.4 ==
+
+* Inspect destination protection through MCP, isolate incoming Bridge records on refresh and ship host-only recovery tools for private rehearsals.
+
+== 0.193.81-rc.3 ==
+
+* Review and replace an existing Gutenberg page body through a signed release with an explicit destination version and native preview.
+
+== 0.193.81-rc.2 ==
+
+* Sign one published Gutenberg page from the environment inventory for reviewed creation on an unused destination route.
+
+== 0.193.81-rc.1 ==
+
+Compare published content snapshots under Releases without staging or publishing. Native WordPress development remains first-party. Existing Divi operations remain available.
 
 == 0.193.80 ==
 * Write the native Divi module preset attributes used for visitor styles.
@@ -114,7 +248,7 @@ Before upgrading a site whose MCP client uses `/mcp/wp-agent-server`, move that
 client to the site-key endpoint and verify an identity read. Bridge 0.189.22
 supports both routes; 0.189.23 removes the Basic route.
 
-Site-key durability was observed on RYP; desktop/web OAuth requires separate
+Site-key durability was observed on a test installation. desktop/web OAuth requires separate
 client and natural-refresh qualification. A locally passing flow does not certify
 all apps. HTTPS, single-site WordPress 6.9+, and PHP 8.2+ are required for MCP.
 
@@ -1015,7 +1149,7 @@ Site Brief and Design System now begin with a readable site resource index and s
 
 = 0.189.6 =
 * Candidate: extend the existing native form with telephone, radio, grouped checkbox, stable option values and editable help; add guarded destination delivery profiles and disabled MCP previews. New provider transmission remains unavailable pending explicit implementation authorization.
-* Supersede the site-specific RYP Waitlist ZIP; preserve the migration media, selection and native-column fixes in 0.189.5.
+* Preserve the migration media, selection and native-column fixes in 0.189.5.
 
 = 0.189.5 =
 * Fix invalid Gutenberg columns by matching Core width, vertical-alignment and stacking serialization; expose guarded same-ID repair through native compilation, with exact snapshot restoration.
