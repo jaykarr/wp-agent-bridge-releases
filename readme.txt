@@ -4,11 +4,15 @@ Tags: ai, automation, wordpress
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 0.193.83
+Stable tag: 0.193.84
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Native WordPress site management for AI agents through secure MCP connections.
+
+== 0.193.84 ==
+
+* Replace one existing must-use plugin file after an administrator approves the exact change. WP Agent checks the syntax, backs up the current file, checks the site signed out and puts the backup back if a check fails. Restore is also available under Tools, Must-use file recovery, without WP Agent.
 
 == 0.193.83 ==
 
